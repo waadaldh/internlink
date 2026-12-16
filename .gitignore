@@ -1,0 +1,11 @@
+.env
+*.log
+internlink/logs/*
+internlink_business/logs/*
+!internlink/logs/.htaccess
+!internlink_business/logs/.htaccess
+internlink_business/storage/cvs/*
+!internlink_business/storage/cvs/cv_sample.pdf
+.DS_Store
+.idea/
+.vscode/

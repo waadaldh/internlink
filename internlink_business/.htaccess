@@ -1,0 +1,2 @@
+# Business tier: nothing here is public except the API folder (see API/.htaccess).
+Require all denied

@@ -1,0 +1,54 @@
+# Two servers, as in the physical design:
+#   app  = Server 1 (Presentation + Business tiers, Apache + PHP)
+#   db   = Server 2 (Data tier, MariaDB) - on a private network, no port published to the host
+# Run:  cp .env.example .env   (then change the secrets)   &&   docker compose up --build
+# Open: http://localhost:8080
+
+services:
+  db:
+    image: mariadb:11
+    restart: unless-stopped
+    environment:
+      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:-change-me-root}
+      REMOTE_USER_PASSWORD: ${DB_PASS:-change-me-db}
+    volumes:
+      - ./database/internlink.sql:/docker-entrypoint-initdb.d/01-internlink.sql:ro
+      - ./docker/db/02-remote-user.sh:/docker-entrypoint-initdb.d/02-remote-user.sh:ro
+      - db-data:/var/lib/mysql
+    networks: [backend]
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  app:
+    build:
+      context: .
+      dockerfile: docker/app/Dockerfile
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DB_HOST: db
+      DB_PORT: "3306"
+      DB_NAME: internlink
+      DB_USER: remote_user
+      DB_PASS: ${DB_PASS:-change-me-db}
+      API_KEY: ${API_KEY:-change-me-api-key}
+      BUSINESS_API_URL: http://localhost/internlink_business/API/business_api.php
+    ports:
+      - "${APP_PORT:-8080}:80"
+    volumes:
+      - cv-files:/var/www/html/internlink_business/storage/cvs
+    networks: [frontend, backend]
+
+volumes:
+  db-data:
+  cv-files:
+
+networks:
+  frontend:
+  backend:
+    internal: true

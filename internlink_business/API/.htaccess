@@ -1,0 +1,2 @@
+# The API is the only part of the Business tier reachable over the network.
+Require all granted
