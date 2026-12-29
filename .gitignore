@@ -9,3 +9,8 @@ internlink_business/storage/cvs/*
 .DS_Store
 .idea/
 .vscode/
+
+# QA run output
+qa/results/
+__pycache__/
+.pytest_cache/
