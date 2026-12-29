@@ -1,0 +1,204 @@
+{
+  "info": {
+    "name": "InternLink API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "host",
+      "value": "http://localhost"
+    },
+    {
+      "key": "api_url",
+      "value": "{{host}}/internlink_business/API/business_api.php"
+    },
+    {
+      "key": "api_key",
+      "value": "change-me-local-dev-key"
+    }
+  ],
+  "item": [
+    {
+      "name": "TC-11 Request without API key is refused",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": "{{api_url}}",
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            {
+              "key": "action",
+              "value": "opportunities_get_all"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status is 401\", () => {",
+              "  pm.response.to.have.status(401);",
+              "});",
+              "pm.test(\"Access denied\", () => {",
+              "  pm.expect(pm.response.json().message).to.eql(\"Access denied.\");",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "TC-12 GET request is refused",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "X-API-Key",
+            "value": "{{api_key}}"
+          }
+        ],
+        "url": "{{api_url}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status is 405\", () => {",
+              "  pm.response.to.have.status(405);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "TC-13 Login with valid data",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "X-API-Key",
+            "value": "{{api_key}}"
+          }
+        ],
+        "url": "{{api_url}}",
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            {
+              "key": "action",
+              "value": "user_login"
+            },
+            {
+              "key": "email",
+              "value": "sara@sm.imamu.edu.sa"
+            },
+            {
+              "key": "password",
+              "value": "Student123"
+            },
+            {
+              "key": "roles[]",
+              "value": "student"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Login succeeds\", () => {",
+              "  const b = pm.response.json();",
+              "  pm.expect(b.ok).to.eql(true);",
+              "  pm.expect(b.data.name).to.eql(\"Sara Ahmed\");",
+              "});",
+              "pm.test(\"Password hash is not returned\", () => {",
+              "  pm.expect(pm.response.text()).to.not.include(\"passwordHash\");",
+              "  pm.expect(pm.response.text()).to.not.include(\"$2y$\");",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "TC-14 Login with wrong password",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "X-API-Key",
+            "value": "{{api_key}}"
+          }
+        ],
+        "url": "{{api_url}}",
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            {
+              "key": "action",
+              "value": "user_login"
+            },
+            {
+              "key": "email",
+              "value": "sara@sm.imamu.edu.sa"
+            },
+            {
+              "key": "password",
+              "value": "Wrong12345"
+            },
+            {
+              "key": "roles[]",
+              "value": "student"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Login is refused\", () => {",
+              "  const b = pm.response.json();",
+              "  pm.expect(b.ok).to.eql(false);",
+              "  pm.expect(b.message).to.eql(\"Invalid email or password.\");",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "TC-22 Internal files are not public",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{host}}/internlink_business/config/config.php"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status is 403\", () => {",
+              "  pm.response.to.have.status(403);",
+              "});"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

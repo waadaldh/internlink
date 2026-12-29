@@ -144,6 +144,12 @@ All settings are read from environment variables, so there are no hard-coded hos
 
 Staff (admin and company) log in at `/internlink/PL/staff-login.php`.
 
+## Testing
+
+[![QA](https://github.com/waadaldh/internlink/actions/workflows/qa.yml/badge.svg)](https://github.com/waadaldh/internlink/actions/workflows/qa.yml)
+
+27 test cases cover the user interface (Selenium), the Business API (Postman) and all 8 business rules. 22 passed, and the 5 failures are documented as defects. See the **[QA report](qa/README.md)**.
+
 ## Project structure
 
 ```
@@ -159,6 +165,7 @@ internlink_business/        Business tier
 ├── Entities/               shared data objects
 └── config/                 config.php (env-based)
 database/                   internlink.sql (schema + 24 procedures + seed), remote_user.sql
+qa/                         QA report, Selenium tests, Postman collection
 docker/                     Dockerfile (app server) + DB init script
 ```
 

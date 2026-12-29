@@ -1,0 +1,369 @@
+﻿Summary,Work type,Priority,Labels,Description
+TC-01 Student login with valid data,Task,Highest,test-case,"Requirement: FR2
+Tool: Selenium
+Test data: sara@sm.imamu.edu.sa / Student123
+
+Steps:
+1. Open login.php
+2. Enter the email and password
+3. Click Login
+
+Expected result: Internships page opens with ""Welcome, Sara Ahmed""
+Actual result: As expected
+Status: Pass"
+TC-02 Student login with wrong password,Task,High,test-case,"Requirement: FR2
+Tool: Selenium
+Test data: sara@sm.imamu.edu.sa / Wrong12345
+
+Steps:
+1. Open login.php
+2. Enter the email and the wrong password
+3. Click Login
+
+Expected result: ""Invalid email or password."" is shown and the user stays on login.php
+Actual result: As expected
+Status: Pass"
+TC-03 Apply is blocked when GPA is below the minimum,Task,Highest,test-case,"Requirement: BR2
+Tool: Selenium
+Test data: sara@sm.imamu.edu.sa / Student123 (GPA 3.80), opportunity that needs 4.00
+
+Steps:
+1. Log in as the student
+2. Open the apply page of the opportunity
+
+Expected result: A message says the GPA does not meet the minimum, and no form is shown
+Actual result: As expected
+Status: Pass"
+TC-04 Login with empty fields,Task,Medium,test-case,"Requirement: FR10
+Tool: Selenium
+Test data: Empty email and password
+
+Steps:
+1. Open login.php
+2. Click Login
+
+Expected result: ""This field is required."" is shown under both fields
+Actual result: As expected
+Status: Pass"
+TC-05 Company login with valid data,Task,Highest,test-case,"Requirement: FR2
+Tool: Selenium
+Test data: hr@techsolutions.sa / Company123
+
+Steps:
+1. Open staff-login.php
+2. Enter the email and password
+3. Click Login
+
+Expected result: Company Dashboard opens with the company name
+Actual result: As expected
+Status: Pass"
+TC-06 Guest cannot open the student page,Task,High,test-case,"Requirement: FR3, BR1
+Tool: Selenium
+Test data: No login
+
+Steps:
+1. Open student.php without logging in
+
+Expected result: The visitor is sent to login.php
+Actual result: As expected
+Status: Pass"
+TC-07 Student cannot open the admin page,Task,Highest,test-case,"Requirement: FR3, BR1
+Tool: Selenium
+Test data: sara@sm.imamu.edu.sa / Student123
+
+Steps:
+1. Log in as the student
+2. Open admin.php
+
+Expected result: The student is sent to staff-login.php
+Actual result: As expected
+Status: Pass"
+TC-08 CV that is not a PDF is refused,Task,High,test-case,"Requirement: BR6
+Tool: Selenium
+Test data: A .txt file
+
+Steps:
+1. Log in as the student
+2. Open the apply page and click Next
+3. Choose the .txt file and click Next
+
+Expected result: ""Only .PDF files are allowed."" is shown
+Actual result: As expected
+Status: Pass"
+TC-09 Opportunity with applications cannot be deleted,Task,High,test-case,"Requirement: BR7
+Tool: Selenium
+Test data: hr@techsolutions.sa / Company123
+
+Steps:
+1. Log in as the company
+2. Open My Opportunities
+3. Delete Web Developer Intern and confirm
+
+Expected result: Deletion is refused and the opportunity stays in the list
+Actual result: As expected
+Status: Pass"
+TC-10 Student ID must be 9 digits,Task,Medium,test-case,"Requirement: FR10
+Tool: Selenium
+Test data: Student ID 12345
+
+Steps:
+1. Open register.php
+2. Enter the student ID
+3. Click Register
+
+Expected result: ""Student ID must be exactly 9 digits."" is shown
+Actual result: As expected
+Status: Pass"
+TC-11 API request without a key is refused,Task,Highest,test-case,"Requirement: API security
+Tool: Postman
+Test data: No X-API-Key header
+
+Steps:
+1. Send a POST request to business_api.php without the key
+
+Expected result: Status 401 with ""Access denied.""
+Actual result: As expected
+Status: Pass"
+TC-12 API refuses GET requests,Task,Medium,test-case,"Requirement: API security
+Tool: Postman
+Test data: Valid API key
+
+Steps:
+1. Send a GET request to business_api.php
+
+Expected result: Status 405
+Actual result: As expected
+Status: Pass"
+TC-13 API login with valid data,Task,High,test-case,"Requirement: FR2
+Tool: Postman
+Test data: sara@sm.imamu.edu.sa / Student123
+
+Steps:
+1. Send user_login with the email and password
+
+Expected result: ok is true, the name is Sara Ahmed, and no password hash is returned
+Actual result: As expected
+Status: Pass"
+TC-14 API login with wrong password,Task,High,test-case,"Requirement: FR2
+Tool: Postman
+Test data: sara@sm.imamu.edu.sa / Wrong12345
+
+Steps:
+1. Send user_login with the wrong password
+
+Expected result: ok is false with ""Invalid email or password.""
+Actual result: As expected
+Status: Pass"
+TC-15 Name with a hyphen is accepted,Task,High,test-case,"Requirement: FR1
+Tool: Selenium
+Test data: Name: Noura Al-Harbi
+
+Steps:
+1. Open register.php
+2. Fill in valid data with this name
+3. Click Register
+
+Expected result: The account is created
+Actual result: ""Name must contain letters only"" is shown and no account is created
+Status: Fail (BUG-01)"
+TC-16 Position title with + is accepted,Task,Medium,test-case,"Requirement: FR7
+Tool: Selenium
+Test data: Position: C++ Developer
+
+Steps:
+1. Log in as the company
+2. Open New Opportunity
+3. Enter the position and valid data
+4. Click Publish
+
+Expected result: The opportunity is published
+Actual result: ""Position contains invalid characters."" is shown
+Status: Fail (BUG-02)"
+TC-17 GPA is not rounded up to reach the minimum,Task,High,test-case,"Requirement: BR2
+Tool: Selenium
+Test data: New student with GPA 3.999, opportunity that needs 4.00
+
+Steps:
+1. Register with GPA 3.999
+2. Log in
+3. Open the apply page of the opportunity
+
+Expected result: The application is refused
+Actual result: The GPA is saved as 4.00 and the application form opens
+Status: Fail (BUG-03)"
+TC-18 Deleted student is logged out,Task,High,test-case,"Requirement: FR9, BR1
+Tool: Selenium
+Test data: A new test student (GPA 4.50)
+
+Steps:
+1. Log in as the student
+2. Delete the account as the admin in another window
+3. Refresh the student page
+
+Expected result: The student is sent to login.php
+Actual result: The student page still opens
+Status: Fail (BUG-04)"
+TC-19 Login is limited after many wrong passwords,Task,Medium,test-case,"Requirement: Security (not in the requirements)
+Tool: Selenium
+Test data: A new test student (GPA 4.50)
+
+Steps:
+1. Enter a wrong password 10 times
+2. Log in with the correct password
+
+Expected result: Login is delayed or locked for a while
+Actual result: The correct password works at once after 10 wrong tries
+Status: Fail (BUG-05)"
+TC-20 Student applies in 3 steps,Task,Highest,test-case,"Requirement: FR5, FR6
+Tool: Selenium
+Test data: A new test student (GPA 4.50), PDF file
+
+Steps:
+1. Log in and open the apply page
+2. Upload the CV
+3. Confirm and submit
+4. Open My Applications
+
+Expected result: Confirmation page opens, and the application is listed as Submitted
+Actual result: As expected
+Status: Pass"
+TC-21 Company accepts an application and the decision is final,Task,Highest,test-case,"Requirement: FR8, BR8
+Tool: Selenium
+Test data: A new test student (GPA 4.50) with one application
+
+Steps:
+1. Log in as the company and open the application
+2. Write a note and click Accept
+3. Open the application again
+4. Log in as the student and open My Applications
+
+Expected result: Status goes from Under Review to Accepted, no second decision is possible, and the student sees the note
+Actual result: As expected
+Status: Pass"
+TC-22 Internal files are not public,Task,High,test-case,"Requirement: API security
+Tool: Postman
+Test data: No login
+
+Steps:
+1. Open /internlink_business/config/config.php
+
+Expected result: Status 403
+Actual result: As expected
+Status: Pass"
+TC-23 Fake PDF is refused by the server,Task,High,test-case,"Requirement: BR6
+Tool: Selenium
+Test data: A text file renamed to cv.pdf
+
+Steps:
+1. Log in and open the apply page
+2. Upload the file and submit
+
+Expected result: ""Only PDF files are allowed."" is shown
+Actual result: As expected
+Status: Pass"
+TC-24 Fourth open application is blocked,Task,High,test-case,"Requirement: BR5
+Tool: Selenium
+Test data: A new test student (GPA 4.50), 4 opportunities
+
+Steps:
+1. Apply to 3 opportunities
+2. Open the apply page of the fourth
+
+Expected result: A message says the student already has 3 open applications
+Actual result: As expected
+Status: Pass"
+TC-25 Deadline cannot be shortened,Task,High,test-case,"Requirement: BR7
+Tool: Selenium
+Test data: hr@techsolutions.sa / Company123
+
+Steps:
+1. Log in as the company
+2. Edit an opportunity and choose an earlier deadline
+3. Click Save
+
+Expected result: ""The deadline can only be extended"" is shown
+Actual result: As expected
+Status: Pass"
+TC-26 Student cannot apply twice,Task,High,test-case,"Requirement: BR3
+Tool: Selenium
+Test data: A new test student (GPA 4.50)
+
+Steps:
+1. Apply to an opportunity
+2. Open its apply page again
+
+Expected result: ""You have already applied to this internship."" is shown
+Actual result: As expected
+Status: Pass"
+TC-27 New opportunity needs a future deadline,Task,Medium,test-case,"Requirement: BR4
+Tool: Selenium
+Test data: hr@techsolutions.sa / Company123, deadline yesterday
+
+Steps:
+1. Log in as the company
+2. Fill in New Opportunity with this deadline
+3. Click Publish
+
+Expected result: ""Deadline must be today or a future date."" is shown
+Actual result: As expected
+Status: Pass"
+BUG-01 Names with a hyphen are refused at registration,Task,High,bug,"Severity: Medium
+Found by: TC-15
+Test data: Name: Noura Al-Harbi
+
+Steps:
+1. Open register.php
+2. Fill in valid data with this name
+3. Click Register
+
+Expected result: The account is created
+Actual result: ""Name must contain letters only"" is shown and no account is created
+Suggested fix: Allow a hyphen and an apostrophe in the name rule, in the browser check and in UserService."
+BUG-02 + and # are refused in a position title,Task,Medium,bug,"Severity: Medium
+Found by: TC-16
+Test data: Position: C++ Developer
+
+Steps:
+1. Log in as the company
+2. Open New Opportunity
+3. Enter the position and valid data
+4. Click Publish
+
+Expected result: The opportunity is published
+Actual result: ""Position contains invalid characters."" is shown
+Suggested fix: Add + and # to the position rule in OpportunityService."
+BUG-03 GPA is rounded up and passes the minimum,Task,High,bug,"Severity: High
+Found by: TC-17
+Test data: New student with GPA 3.999, opportunity that needs 4.00
+
+Steps:
+1. Register with GPA 3.999
+2. Log in
+3. Open the apply page of the opportunity
+
+Expected result: The application is refused
+Actual result: The GPA is saved as 4.00 and the application form opens
+Suggested fix: Refuse a GPA with more than 2 decimals instead of rounding it."
+BUG-04 Deleted student stays logged in,Task,Highest,bug,"Severity: High
+Found by: TC-18
+Test data: A new test student (GPA 4.50)
+
+Steps:
+1. Log in as the student
+2. Delete the account as the admin in another window
+3. Refresh the student page
+
+Expected result: The student is sent to login.php
+Actual result: The student page still opens
+Suggested fix: Check on every page that the account still exists."
+BUG-05 No limit on wrong login attempts,Task,Medium,bug,"Severity: Medium
+Found by: TC-19
+Test data: A new test student (GPA 4.50)
+
+Steps:
+1. Enter a wrong password 10 times
+2. Log in with the correct password
+
+Expected result: Login is delayed or locked for a while
+Actual result: The correct password works at once after 10 wrong tries
+Suggested fix: Add a short delay or lock after repeated wrong passwords. This is a security improvement, not a stated requirement."
